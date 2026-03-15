@@ -19,23 +19,23 @@ int main()
 
 char character(char start, int offset)
 {
-	if (!isalpha(start))
+	if (!isalpha(start)) // tests that start is a letter
 	{
 		throw invalidCharacterReception ();
 	}
 
-	char target = start + offset;
+	char target = start + offset; // letter described by the start and offset
 
-	if (islower(start) )
+	if (islower(start) ) // tests the lower case version
 	{
 		if (target<'a' || target>'z')
 		throw invalidRangeException();
 	}
-	if (isupper(start))
+	if (isupper(start)) // tests the upper case version
 	{
 		if (target < 'A' || target>'Z')
 			throw invalidRangeException();
 	}
-	return target;
+	return target; // returns the letter described by the start and offset should the parameters be acceptable
 }
 
