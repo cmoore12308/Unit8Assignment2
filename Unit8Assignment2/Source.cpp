@@ -1,6 +1,7 @@
 // Christopher Moore
 // CIS 1202.800
 // March 15, 2026
+// Unit 8 Assignment 2A - try-catch assignment practice
 
 #include <iostream>
 #include <cctype>
