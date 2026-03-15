@@ -7,13 +7,33 @@
 
 using namespace std;
 
-class invalidCharacterReception {};
+class invalidCharacterException {};
 class invalidRangeException {};
 char character(char start, int offset);
 
 int main()
 {
+	char start;
+	int offset;
 
+	cout << "Starting value? (Character) ";
+	cin >> start;
+	cout << "Offset? (Integer) ";
+	cin >> offset;
+
+	try
+	{
+		char describedLetter = character(start, offset);
+		cout << "Described letter: " << describedLetter << endl;
+	}
+	catch (invalidCharacterException)
+	{
+		cout << "Invalid character exception" << endl;
+	}
+	catch (invalidRangeException)
+	{
+		cout << "Invalid range exception" << endl;
+	}
 	return 0;
 }
 
@@ -21,7 +41,7 @@ char character(char start, int offset)
 {
 	if (!isalpha(start)) // tests that start is a letter
 	{
-		throw invalidCharacterReception ();
+		throw invalidCharacterException ();
 	}
 
 	char target = start + offset; // letter described by the start and offset
