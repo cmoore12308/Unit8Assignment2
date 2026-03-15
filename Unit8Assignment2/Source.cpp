@@ -9,7 +9,7 @@ using namespace std;
 
 class invalidCharacterException {};
 class invalidRangeException {};
-char character(char start, int offset);
+char character(char start, int offset); // function prototype and invalidCharacter/RangeException classes that can later be thrown
 
 int main()
 {
@@ -19,20 +19,20 @@ int main()
 	cout << "Starting value? (Character) ";
 	cin >> start;
 	cout << "Offset? (Integer) ";
-	cin >> offset;
+	cin >> offset; // gathers user input on starting value and offset
 
 	try
 	{
 		char describedLetter = character(start, offset);
-		cout << "Described letter: " << describedLetter << endl;
+		cout << "Described letter: " << describedLetter << endl; // tries to call the function that will return the described letter by passing start and offset as parameters, and then displays the returned letter if successful
 	}
 	catch (invalidCharacterException)
 	{
-		cout << "Invalid character exception" << endl;
+		cout << "Invalid character exception" << endl; // catches the thrown invalidCharacterException should this be thrown, and displays this to the user
 	}
 	catch (invalidRangeException)
 	{
-		cout << "Invalid range exception" << endl;
+		cout << "Invalid range exception" << endl; // catches the thrown invalidRangeException should this be thrown, and displys this to the user
 	}
 	return 0;
 }
